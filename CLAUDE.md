@@ -2,7 +2,16 @@
 
 給 Claude Code 的專案說明。**與使用者溝通一律使用繁體中文**(台灣用語);程式碼識別字與註解可用英文。
 
-## 專案是什麼
+## 新系統:WTSim(2026-12-13 起的主要開發方向)
+
+使用者決定重新設計新系統:`wtsim/` 是以 Rust 開發、物理模型對標 DNV Bladed 與 NREL OpenFAST、以認證等級 V&V 為目標的風力機氣動彈性模擬平台。
+
+- 先讀 `wtsim/README.md`;規劃文件在 `wtsim/docs/`(RESEARCH、CERTIFICATION_VV、ARCHITECTURE、REQUIREMENTS、ROADMAP)
+- 驗證閘門:`cd wtsim && scripts/verify.sh`(fmt、clippy -D warnings、test、下載固定版本參考資料、V&V 案例 → `vv/REPORT.md`)
+- 自動開發排程每天兩次(台北 03:23、15:23),規則在 `wtsim/docs/AUTOPILOT.md`,日誌在 `wtsim/docs/LOG.md`
+- 以下各節描述的是**舊的**葉片設計網頁工具(repo 根目錄的 `src/` 等),WTSim 排程不修改它
+
+## 專案是什麼(舊系統:葉片設計網頁工具)
 
 單一 HTML 的互動式網頁應用,用來設計小型風力機葉片並在虛擬風洞中測試:
 

@@ -1,0 +1,28 @@
+id = "VV-IO-001"
+title = "讀取 OpenFAST r-test 參考輸出:NREL 5MW 陸域紊流風(.outb)"
+level = "L4"
+requirements = ["REQ-IO-001", "REQ-VV-002"]
+check = "outb_consistency"
+status = "active"
+notes = """
+確認二進位讀取器能正確解碼 OpenFAST 實際輸出(FileID 3),時間軸與 .fst 的 TMax/DT 一致、
+必要通道齊全、數值有限,且轉速/風速平均值落在物理合理區間。之後所有 code-to-code 比對都以此讀取器為基礎。
+"""
+
+[reference]
+source = "OpenFAST r-test @ dd5feaa, glue-codes/openfast/5MW_Land_DLL_WTurb(Apache-2.0)"
+file = "refdata/r-test/glue-codes/openfast/5MW_Land_DLL_WTurb/5MW_Land_DLL_WTurb.outb"
+input = "refdata/r-test/glue-codes/openfast/5MW_Land_DLL_WTurb/5MW_Land_DLL_WTurb.fst"
+
+[params]
+n_channels = 42
+required_channels = ["Time", "Wind1VelX", "BldPitch1", "Azimuth", "RotSpeed", "GenSpeed",
+                     "RootMxb1", "RootMyb1", "TTDspFA", "TTDspSS"]
+
+[params.ranges]
+# 合理性檢查(非比對):額定附近紊流風,轉速約 12.1 rpm,輪轂風速約 12–13 m/s
+RotSpeed = [10.0, 13.0]
+Wind1VelX = [8.0, 16.0]
+
+[tolerance]
+time_abs = 1e-9
