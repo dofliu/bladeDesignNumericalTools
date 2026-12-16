@@ -2,6 +2,15 @@
 
 > 最新的在最上面。每筆:日期時間(台北)、PR、做了什麼、驗證結果、已知限制、下一步。
 
+## 2026-12-17 03:23 — ROADMAP 0.5 插值與 Brent 求根(排程)
+
+- 新增 crate `wts-math`:`Interp1`(線性 N-1、PCHIP N-2~N-4,Fritsch–Butland/Brodlie 加權調和平均斜率與保形端點斜率)、`Bilinear`(N-6),外插模式 `Error`/`Clamp`/`Linear` 必須明確指定(N-5,無預設);`brent`(Brent 1973 第 4 章,割線/反二次插值/二分法,停止條件 N-9,錯誤型別涵蓋未含根、非有限值、超過迭代數)。理論文件 `docs/theory/numerics.md`(方程式、PCHIP 3 階收斂推導、文獻)。
+- V&V 新增 3 案例:VV-NUM-001(L2)一次函數/雙線性函數精確重現(最大相對誤差 1.3e-16~6.8e-16,判準 1e-12)、PCHIP 單調資料 10001 點遞減 0 次且不超出範圍、Clamp/Error 行為;VV-NUM-002(L3)eˣ 於 N = 8…256 觀測階數 線性 1.997(理論 2)、PCHIP 2.996(理論 3),判準 ±0.3;VV-NUM-003(L2)五個封閉解方程式(√2、ln 2、π/2、Cardano、π/4)相對誤差 ≤ 2.2e-16,迭代 5~8 次(二分法約 50)。
+- V&V 抓到的問題:PCHIP 原用標準 Hermite 基底,平坦區間因捨入出現 990 次 1 ulp 遞減;改為增量形式 yₖ + Δy·H₀₁ + h(dₖH₁₀ + dₖ₊₁H₁₁)後為 0,並補 L1 測試。
+- `scripts/verify.sh` 全綠:fmt、clippy、29 個單元測試(wts-math 16、wts-io 8、wts-vv 5)、refdata、V&V 5/5 PASS。
+- 已知限制:Akima 插值與二維 PCHIP 未做(REQ-NUM-001 註記,M1 極曲線多表插值時再評估);PCHIP 在資料局部極值處降階(保形的代價);Brent 不自動擴張含根區間。
+- 下一步:ROADMAP 0.6 `wts-math` 旋轉矩陣 / 座標轉換工具(REQ-NUM-002)。
+
 ## 2026-12-16 15:23 — ROADMAP 0.4 座標系文件(排程)
 
 - 新增 `docs/theory/coordinates.md`:WTSim 內部採用與 OpenFAST(ElastoDyn/AeroDyn)相同的座標系(慣性 `i`、塔基 `t`、塔頂 `p`、機艙 `d`、主軸 `s`、方位角 `a`、輪轂 `h`、錐角 `c`、葉片 `b`、截面 `l`),方程式 C-1~C-5(方向餘弦矩陣組合、Rodrigues 旋轉、轉換鏈、方位角運動學、齒輪比),槳距/錐角/仰角/力矩正負號,以及 IEC 61400-13 / GL 對照表(標「待核對標準條文」)。

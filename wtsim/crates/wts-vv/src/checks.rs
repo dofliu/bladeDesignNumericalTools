@@ -9,6 +9,9 @@ pub fn run(case: &Case, ctx: &Ctx) -> Outcome {
     match case.check.as_str() {
         "outb_consistency" => outb_consistency(case, ctx),
         "outb_conventions" => crate::conventions::outb_conventions(case, ctx),
+        "interp_exact" => crate::numerics::interp_exact(case, ctx),
+        "interp_convergence" => crate::numerics::interp_convergence(case, ctx),
+        "brent_analytic" => crate::numerics::brent_analytic(case, ctx),
         other => Outcome::Error(format!("unknown check {other:?}")),
     }
 }

@@ -1,6 +1,6 @@
 [workspace]
 resolver = "2"
-members = ["crates/wts-io", "crates/wts-vv"]
+members = ["crates/wts-io", "crates/wts-math", "crates/wts-vv"]
 
 [workspace.package]
 version = "0.1.0"
