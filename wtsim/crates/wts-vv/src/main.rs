@@ -11,6 +11,7 @@
 //! the run; they must never be used to hide a regression (see docs/AUTOPILOT.md).
 
 mod checks;
+mod conventions;
 
 use serde::Deserialize;
 use std::collections::BTreeMap;

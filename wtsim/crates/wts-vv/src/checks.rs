@@ -8,6 +8,7 @@ use wts_io::fast_input::KeyValues;
 pub fn run(case: &Case, ctx: &Ctx) -> Outcome {
     match case.check.as_str() {
         "outb_consistency" => outb_consistency(case, ctx),
+        "outb_conventions" => crate::conventions::outb_conventions(case, ctx),
         other => Outcome::Error(format!("unknown check {other:?}")),
     }
 }

@@ -1,0 +1,29 @@
+id = "VV-CS-001"
+title = "座標系與正負號慣例:以 OpenFAST r-test 輸出確認(NREL 5MW 陸域紊流風)"
+level = "L4"
+requirements = ["REQ-NUM-002", "REQ-IO-005"]
+check = "outb_conventions"
+status = "active"
+notes = """
+WTSim 採用與 OpenFAST 相同的座標系定義(docs/theory/coordinates.md),code-to-code 比對才不需要翻轉正負號。
+本案例只用參考輸出本身確認文件中會被後續模組依賴的慣例:(C-4) 方位角以轉速遞增、(C-5) 高速軸 = 齒輪比 × 低速軸,
+以及 §5 由座標方向推得的平均值符號(正推力下塔頂前後位移、葉根揮舞彎矩、轉子轉矩為正)。
+判準:方位角運動學 1e-6(.outb FileID 3 為未壓縮 float64,依第 4 節 L2 等級的數值判準;實際差異約 1e-14);
+齒輪比 1e-3(傳動系扭轉自由度開啟 DrTrDOF = True,GenSpeed 含扭轉角速率,60 s 平均下其貢獻約 1e-4 量級,
+故以 1e-3 判斷「高速軸 = 齒輪比 × 低速軸」的慣例,而非解析等式)。
+"""
+
+[reference]
+source = "OpenFAST r-test @ dd5feaa, glue-codes/openfast/5MW_Land_DLL_WTurb(Apache-2.0)"
+file = "refdata/r-test/glue-codes/openfast/5MW_Land_DLL_WTurb/5MW_Land_DLL_WTurb.outb"
+elastodyn = "refdata/r-test/glue-codes/openfast/5MW_Land_DLL_WTurb/NRELOffshrBsline5MW_Onshore_ElastoDyn.dat"
+
+[params.mean_sign]
+# 正推力(沿 +x 下風)下,由座標方向推得的平均值符號(coordinates.md §5)
+TTDspFA = "+"
+RootMyb1 = "+"
+RotTorq = "+"
+
+[tolerance]
+kinematics_rel = 1e-6
+gearbox_rel = 1e-3

@@ -15,6 +15,7 @@
 | [docs/REQUIREMENTS.md](docs/REQUIREMENTS.md) | 需求規格(編號、狀態、對應 V&V 案例)|
 | [docs/ROADMAP.md](docs/ROADMAP.md) | 開發流程與里程碑 M0–M13 |
 | [docs/AUTOPILOT.md](docs/AUTOPILOT.md) | 每日兩次自動開發排程的規則 |
+| [docs/theory/](docs/theory/) | 理論文件(方程式、假設、文獻出處);目前:[座標系](docs/theory/coordinates.md) |
 | [docs/LOG.md](docs/LOG.md) | 開發日誌 |
 | [vv/REPORT.md](vv/REPORT.md) | 自動產生的 V&V 報告 |
 
