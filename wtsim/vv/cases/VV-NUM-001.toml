@@ -1,0 +1,28 @@
+id = "VV-NUM-001"
+title = "插值精確重現性質:一次函數、雙線性函數、PCHIP 單調保持與外插模式"
+level = "L2"
+requirements = ["REQ-NUM-001"]
+check = "interp_exact"
+status = "active"
+notes = """
+解析性質(docs/theory/numerics.md §1–§2):線性插值(N-1)與 PCHIP(N-2~N-4)對一次函數資料必須逐點重現,
+含 Linear 外插(N-5);雙線性插值(N-6)對 b0+b1x+b2y+b3xy 必須逐點重現;PCHIP 對單調資料不得產生遞減或超出資料範圍
+(Fritsch & Carlson 1980 的單調保持性質);Clamp 回傳端點值、Error 回傳錯誤。
+判準 1e-12:理論誤差為 0,只剩浮點捨入(約 1e-15 × 條件數),比第 4 節 L2 初始判準 1e-6 嚴格。
+節點刻意取不等間距,以涵蓋 Brodlie 加權調和平均(N-3)的加權部分。
+"""
+
+[reference]
+source = "解析解(closed form),見 docs/theory/numerics.md §1.5"
+
+[params]
+nodes = [-1.0, -0.4, 0.0, 0.15, 1.3, 2.0, 4.5]
+affine = [0.75, -2.5]
+grid_x = [0.0, 0.4, 1.5, 3.0]
+grid_y = [-2.0, 0.0, 1.0, 5.0, 6.0]
+bilinear = [1.0, 2.0, -3.0, 0.5]
+step_x = [0.0, 1.0, 2.0, 2.2, 3.0, 4.5, 5.0, 8.0]
+step_y = [0.0, 0.0, 0.1, 0.9, 1.0, 1.0, 3.0, 3.0]
+
+[tolerance]
+affine_rel = 1e-12

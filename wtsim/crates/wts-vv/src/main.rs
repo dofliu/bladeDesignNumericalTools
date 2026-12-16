@@ -12,6 +12,7 @@
 
 mod checks;
 mod conventions;
+mod numerics;
 
 use serde::Deserialize;
 use std::collections::BTreeMap;

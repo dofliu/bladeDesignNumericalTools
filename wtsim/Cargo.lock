@@ -159,10 +159,15 @@ name = "wts-io"
 version = "0.1.0"
 
 [[package]]
+name = "wts-math"
+version = "0.1.0"
+
+[[package]]
 name = "wts-vv"
 version = "0.1.0"
 dependencies = [
  "serde",
  "toml",
  "wts-io",
+ "wts-math",
 ]

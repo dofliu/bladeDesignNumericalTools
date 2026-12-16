@@ -1,0 +1,25 @@
+id = "VV-NUM-002"
+title = "插值收斂階數:均勻網格上平滑嚴格單調函數(線性 2 階、PCHIP 3 階)"
+level = "L3"
+requirements = ["REQ-NUM-001"]
+check = "interp_convergence"
+status = "active"
+notes = """
+以 f(x) = eˣ、x ∈ [0, 1] 在 N = 8…256 個等距區間上插值,量測最大誤差(每區間 64 個取樣點)並以相鄰兩層
+p = log2(E_N / E_2N) 估計觀測階數,取最細一對。理論階數(docs/theory/numerics.md §1.4):線性插值 O(h²);
+PCHIP 在 f′ ≠ 0 處 Fritsch–Butland 斜率(等距時為調和平均)與端點三點公式皆有 O(h²) 斜率誤差,
+Hermite 三次插值誤差為 O(h⁴) + O(h·斜率誤差) = O(h³)。
+選用嚴格單調函數是因為 PCHIP 在資料局部極值處把斜率設為 0,該處精度會降階(這是保形的代價,非缺陷)。
+判準:第 4 節 L3 規則 |p − p_理論| ≤ 0.3。
+"""
+
+[reference]
+source = "截斷誤差理論(Hermite 插值誤差界;Fritsch & Butland 1984),見 docs/theory/numerics.md §1.4"
+
+[params]
+function = "exp"
+interval = [0.0, 1.0]
+intervals = [8, 16, 32, 64, 128, 256]
+
+[tolerance]
+order_abs = 0.3

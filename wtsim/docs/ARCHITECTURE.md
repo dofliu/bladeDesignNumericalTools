@@ -20,7 +20,7 @@ wtsim/
   crates/
     [x] wts-io               OpenFAST 相容輸出讀寫、輸入檔解析、(之後)WTSim schema 與 OpenFAST 匯入器
     [x] wts-vv               V&V 執行器:vv/cases/*.toml → vv/REPORT.md
-    [ ] wts-math             插值、座標轉換/旋轉、積分器(RK4、ABM4、廣義 α)、求根、稀疏/稠密線代包裝
+    [x] wts-math             插值、座標轉換/旋轉、積分器(RK4、ABM4、廣義 α)、求根、稀疏/稠密線代包裝
     [ ] wts-airfoil          極曲線資料、攻角/Re/厚度插值、Viterna 外插、3D 旋轉修正(Snel、Du-Selig)
     [ ] wts-wind             風切、IEC 確定性事件、Kaimal/Mann 紊流產生、.bts/.wnd 讀寫、凍結紊流插值
     [ ] wts-aero             BEM(穩態與時域)、葉尖/輪轂損失、高誘導修正、偏斜尾流、DBEMT、動態失速、塔影

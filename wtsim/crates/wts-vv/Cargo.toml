@@ -8,6 +8,7 @@ rust-version.workspace = true
 
 [dependencies]
 wts-io = { path = "../wts-io" }
+wts-math = { path = "../wts-math" }
 serde = { version = "1", features = ["derive"] }
 toml = "0.8"
 

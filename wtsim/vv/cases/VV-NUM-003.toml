@@ -1,0 +1,19 @@
+id = "VV-NUM-003"
+title = "Brent 求根:具封閉解方程式的根"
+level = "L2"
+requirements = ["REQ-NUM-004"]
+check = "brent_analytic"
+status = "active"
+notes = """
+五個方程式的精確根由封閉式計算(√2、ln 2、π/2、Cardano 公式、π/4),不使用查表常數。
+xtol = 1e-15 時 Brent 法結束區間寬度 ≤ 2(2ε|x| + xtol/2)(numerics.md 式 N-9),對 |x| ≈ 1 的根約 1e-15;
+判準取相對誤差 ≤ 1e-12(比第 4 節 L2 初始判準 1e-6 嚴格,保留 f 本身捨入造成的根位移餘裕)。
+另檢查迭代數小於二分法達到同寬度所需步數,確認插值步(N-7、N-8)確實被採用。
+"""
+
+[reference]
+source = "解析解(closed form),見 docs/theory/numerics.md §3.3"
+
+[tolerance]
+root_rel = 1e-12
+xtol = 1e-15

@@ -1,0 +1,10 @@
+[package]
+name = "wts-math"
+description = "WTSim numerical foundations: interpolation, root finding (later: rotations, integrators, RNG)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
