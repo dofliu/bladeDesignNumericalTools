@@ -1,0 +1,10 @@
+[package]
+name = "wts-io"
+description = "WTSim I/O: OpenFAST-compatible tabular output readers/writers (.out text, .outb binary)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true

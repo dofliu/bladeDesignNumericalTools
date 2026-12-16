@@ -1,0 +1,15 @@
+[package]
+name = "wts-vv"
+description = "WTSim verification & validation harness: runs vv/cases/*.toml and writes vv/REPORT.md"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+wts-io = { path = "../wts-io" }
+serde = { version = "1", features = ["derive"] }
+toml = "0.8"
+
+[lints]
+workspace = true
