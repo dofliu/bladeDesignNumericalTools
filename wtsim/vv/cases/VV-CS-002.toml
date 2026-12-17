@@ -1,0 +1,28 @@
+id = "VV-CS-002"
+title = "仰角、錐角、槳距旋轉方向:經座標轉換鏈的剛性旋轉葉片攻角"
+level = "L2"
+requirements = ["REQ-NUM-002"]
+check = "frame_kinematics"
+status = "active"
+notes = """
+確認 coordinates.md §4 推導的旋轉軸方向(式 C-12 仰角繞 −ŷ、C-14 錐角繞 +ŷ、C-15 槳距繞 −ẑ)經整條轉換鏈 R_ib(式 C-3)後
+仍符合物理定義:剛性旋轉、無誘導速度的葉片截面,相對風 W = V x̂ − Ω x̂_s × p,攻角 α = atan2(W·x̂_b, W·ŷ_b)(式 C-16)
+必須等於封閉式 atan2(V cos β, Ω r cos β) − θ,對每支葉片、每個方位角皆成立;正槳距(朝順槳)必須使攻角減小。
+精確值的差為 0,判準 1e-12 rad(atan2 與轉換鏈的捨入誤差約 1e-15 量級,保留三個數量級餘裕;比第 4 節 L2 初始判準 1e-6 嚴格)。
+"""
+
+[reference]
+source = "解析解(剛體運動學),見 docs/theory/coordinates.md §4"
+
+[params]
+wind_speed = [3.0, 11.4, 25.0]
+rotor_speed_rpm = [6.9, 12.1]
+radius = [1.5, 31.5, 61.5]
+pitch_deg = [-2.0, 0.0, 5.0, 23.5, 90.0]
+precone_deg = [-2.5, 0.0, 7.0]
+n_blades = 3
+n_azimuth = 24
+
+[tolerance]
+angle_abs = 1e-12
+matrix_abs = 1e-15

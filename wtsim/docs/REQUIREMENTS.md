@@ -19,7 +19,7 @@
 | 編號 | 需求 | 狀態 | V&V |
 |---|---|---|---|
 | REQ-NUM-001 | 一維/二維插值(線性、PCHIP/Akima),外插行為明確 | 已驗證(線性、PCHIP、雙線性;Akima 未做,需要時再加)| VV-NUM-001、VV-NUM-002 |
-| REQ-NUM-002 | 三維旋轉(方向餘弦矩陣、小角度/大角度參數化)與座標系轉換 | 規劃(座標系定義 `docs/theory/coordinates.md` 已完成,程式於 0.6)| VV-CS-001(慣例部分)|
+| REQ-NUM-002 | 三維旋轉(方向餘弦矩陣、小角度/大角度參數化)與座標系轉換 | 已驗證(`wts-math::rotation`:DCM、Rodrigues、旋轉向量、四元數、小角度;`wts-math::frames`:未變形轉換鏈;撓曲後的座標系於 M4)| VV-CS-001、VV-CS-002、VV-CS-003、VV-NUM-004 |
 | REQ-NUM-003 | 時間積分器 RK4、ABM4(預測-修正)、廣義 α,收斂階數經 L3 驗證 | 規劃 | |
 | REQ-NUM-004 | 穩健求根(Brent 等含括法)用於 BEM 殘差 | 已驗證 | VV-NUM-003 |
 | REQ-NUM-005 | 可重現亂數產生器(固定演算法與種子)| 規劃 | |

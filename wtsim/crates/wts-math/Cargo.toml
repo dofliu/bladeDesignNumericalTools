@@ -1,6 +1,6 @@
 [package]
 name = "wts-math"
-description = "WTSim numerical foundations: interpolation, root finding (later: rotations, integrators, RNG)"
+description = "WTSim numerical foundations: interpolation, root finding, rotations (later: integrators, RNG)"
 version.workspace = true
 edition.workspace = true
 license.workspace = true

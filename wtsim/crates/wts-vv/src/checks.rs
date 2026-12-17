@@ -12,6 +12,9 @@ pub fn run(case: &Case, ctx: &Ctx) -> Outcome {
         "interp_exact" => crate::numerics::interp_exact(case, ctx),
         "interp_convergence" => crate::numerics::interp_convergence(case, ctx),
         "brent_analytic" => crate::numerics::brent_analytic(case, ctx),
+        "rotation_analytic" => crate::rotations::rotation_analytic(case, ctx),
+        "frame_kinematics" => crate::rotations::frame_kinematics(case, ctx),
+        "hub_height" => crate::rotations::hub_height(case, ctx),
         other => Outcome::Error(format!("unknown check {other:?}")),
     }
 }
