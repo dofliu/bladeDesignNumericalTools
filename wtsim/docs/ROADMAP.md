@@ -25,7 +25,7 @@
 - [x] 0.3 `wts-vv`:案例 TOML、執行器、`vv/REPORT.md` 產生;`fetch-refdata.sh` 固定 r-test 版本;VV-IO-001(REQ-VV-001/002)
 - [x] 0.4 `docs/theory/coordinates.md`:WTSim 座標系定義(慣性、塔頂、機艙、輪轂、葉片、截面)與 OpenFAST / IEC 61400-13 對照
 - [x] 0.5 `wts-math`:插值(線性、PCHIP)+ 測試;Brent 求根(REQ-NUM-001、004)
-- [ ] 0.6 `wts-math`:旋轉矩陣 / 座標轉換工具 + 正交性、組合、逆轉換測試(REQ-NUM-002)
+- [x] 0.6 `wts-math`:旋轉矩陣 / 座標轉換工具 + 正交性、組合、逆轉換測試(REQ-NUM-002)
 - [ ] 0.7 `wts-math`:RK4、ABM4、廣義 α 積分器;V&V L3:以簡諧振子 / 阻尼振子量測收斂階數(REQ-NUM-003)
 - [ ] 0.8 `wts-math`:可重現亂數產生器(自行實作已公開的演算法,例如 PCG 或 xoshiro,附官方測試向量)(REQ-NUM-005)
 - [ ] 0.9 `wts-io`:OpenFAST 輸入檔解析器擴充(表格、列表、檔案路徑)— 能讀 NREL 5 MW 的 ElastoDyn / AeroDyn / 翼型檔(REQ-IO-002 第一部分)

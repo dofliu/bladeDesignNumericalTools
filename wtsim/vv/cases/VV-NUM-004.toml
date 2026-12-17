@@ -1,0 +1,27 @@
+id = "VV-NUM-004"
+title = "旋轉矩陣:正交性、組合、逆轉換、參數化往返與小角度誤差界"
+level = "L2"
+requirements = ["REQ-NUM-002"]
+check = "rotation_analytic"
+status = "active"
+notes = """
+以具精確答案的性質驗證 wts-math::rotation(coordinates.md 式 C-1、C-2、C-6~C-10):
+64 個 Fibonacci 球面軸 × 73 個 [−π, π] 角度,檢查 RᵀR = I、det R = +1、Rodrigues 與 x/y/z 基本旋轉封閉式一致、
+繞 (1,1,1)/√3 轉 120° 恰為軸循環置換、同軸旋轉可加 R(n̂,a)R(n̂,b) = R(n̂,a+b)、Rᵀ = R(n̂,−φ)、
+旋轉向量 exp/log 與四元數往返。精確值為 0,判準 1e-14(約 45 ε,3×3 乘積與三角函數的捨入誤差量級;
+比第 4 節 L2 初始判準 1e-6 嚴格)。小角度近似 I + [θ]× 的誤差上界 |θ|²/2(式 C-10)須成立,
+且 θ 由 1e-2 降為 1e-3 時觀測階數須為 2(判準依第 4 節 L3 規則 ±0.3)。
+"""
+
+[reference]
+source = "解析性質(群性質、封閉式),見 docs/theory/coordinates.md §3.1"
+
+[params]
+n_axes = 64
+n_angles = 73
+small_angles = [0.1, 0.01, 0.001]
+
+[tolerance]
+matrix_abs = 1e-14
+roundtrip_rel = 1e-14
+order_abs = 0.3

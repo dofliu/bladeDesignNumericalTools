@@ -1,0 +1,21 @@
+id = "VV-CS-003"
+title = "主軸仰角慣例:NREL 5 MW 輪轂高度(r-test ElastoDyn 輸入 vs 公開值)"
+level = "L4"
+requirements = ["REQ-NUM-002"]
+check = "hub_height"
+status = "active"
+notes = """
+以 r-test 的 NREL 5 MW ElastoDyn 輸入(TowerHt 87.6 m、Twr2Shft 1.96256 m、OverHang −5.0191 m、ShftTilt −5°)
+經 coordinates.md 式 C-12(R_ds = R(ŷ, −ShftTilt))計算轉子頂點高度,與 Jonkman et al. (2009) 表 1-1 的輪轂高度 90 m 比較。
+若仰角旋轉方向相反,高度為約 89.125 m(第二個量,應不符合),因此本案例能區分兩種慣例。
+判準 |Δ| ≤ 0.01 m:公開值為 90 m,ElastoDyn 輸入以 5 位有效數字給定(OverHang、Twr2Shft),
+兩種慣例相差 0.875 m,判準遠小於此差距。
+"""
+
+[reference]
+source = "Jonkman, Butterfield, Musial & Scott (2009) NREL/TP-500-38060 表 1-1(輪轂高度 90 m);輸入檔:OpenFAST r-test @ dd5feaa(Apache-2.0)"
+elastodyn = "refdata/r-test/glue-codes/openfast/5MW_Land_DLL_WTurb/NRELOffshrBsline5MW_Onshore_ElastoDyn.dat"
+hub_height = 90.0
+
+[tolerance]
+height_abs = 0.01
